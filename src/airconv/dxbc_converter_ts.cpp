@@ -406,6 +406,7 @@ convert_dxbc_vertex_hull_shader(
         .pso_sample_mask = 0xffffffff,
         .shader_type = pVertexStage->shader_type,
         .metal_version = metal_version,
+        .nonan_noinf = false,
     };
 
     builder.CreateCondBr(
@@ -581,6 +582,7 @@ convert_dxbc_vertex_hull_shader(
         .pso_sample_mask = 0xffffffff,
         .shader_type = pHullStage->shader_type,
         .metal_version = metal_version,
+        .nonan_noinf = false,
     };
     dxbc::Converter dxbc(ctx.air, ctx, ctx.resource);
 

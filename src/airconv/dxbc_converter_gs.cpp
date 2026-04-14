@@ -466,7 +466,7 @@ convert_dxbc_geometry_shader(
 
   struct context ctx {
     .builder = builder, .air = air, .llvm = context, .module = module, .function = function, .resource = resource_map,
-    .types = types, .pso_sample_mask = 0xffffffff, .shader_type = pShaderInternal->shader_type, .metal_version = metal_version,
+    .types = types, .pso_sample_mask = 0xffffffff, .shader_type = pShaderInternal->shader_type, .metal_version = metal_version, .nonan_noinf = false,
   };
 
   if (auto err = prologue.build(ctx).takeError()) {
@@ -652,7 +652,7 @@ convert_dxbc_vertex_for_geometry_shader(
 
   struct context ctx {
     .builder = builder, .air = air, .llvm = context, .module = module, .function = function, .resource = resource_map,
-    .types = types, .pso_sample_mask = 0xffffffff, .shader_type = pShaderInternal->shader_type, .metal_version = metal_version,
+    .types = types, .pso_sample_mask = 0xffffffff, .shader_type = pShaderInternal->shader_type, .metal_version = metal_version, .nonan_noinf = false,
   };
 
   auto global_index_id =

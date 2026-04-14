@@ -1,6 +1,7 @@
 #include "d3d11_shader.hpp"
 #include "Metal.hpp"
 #include "airconv_public.h"
+#include "config/config.hpp"
 #include "d3d11_input_layout.hpp"
 #include "sha1/sha1_util.hpp"
 
@@ -15,6 +16,7 @@ public:
         shader_(shader), variant_digest_(variant_digest) {
     sm50_common.type = SM50_SHADER_COMMON;
     sm50_common.metal_version = (SM50_SHADER_METAL_VERSION)pDevice->GetDXMTDevice().metalVersion();
+    sm50_common.nonan_noinf = Config::getInstance().getOption<bool>("airconv.noNaNInf", false);
     sm50_common.next = nullptr;
   }
 

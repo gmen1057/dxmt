@@ -2942,7 +2942,6 @@ Converter::UseFastMath(bool OptOut) {
   llvm::FastMathFlags FMF;
 
   /**
-  TODO(airconv): provides option to allow NaN/INF
   TODO(invariance-analysis): for now fp contraction&refactoring is simply disabled for pre-raster stage to reduce the
   chance of depth prepass z-fighting. However if the game (e.g. SotTR) uses two versions of expression (mul+add vs. fma)
   this is not handled yet (need further investigation, probably need a pass for un-fuse/re-fuse)
@@ -2951,6 +2950,10 @@ Converter::UseFastMath(bool OptOut) {
     FMF.setAllowContract();
     FMF.setAllowReassoc();
     FMF.setAllowReciprocal();
+    if (ctx.nonan_noinf) {
+      FMF.setNoNaNs();
+      FMF.setNoInfs();
+    }
   }
 
   FMF.setApproxFunc();

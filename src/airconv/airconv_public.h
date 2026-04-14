@@ -226,6 +226,7 @@ struct SM50_SHADER_COMMON_DATA {
   void *next;
   enum SM50_SHADER_COMPILATION_ARGUMENT_TYPE type;
   enum SM50_SHADER_METAL_VERSION metal_version;
+  bool nonan_noinf; // enable NoNaNs+NoInfs for pixel/compute shaders
 };
 
 struct SM50_SHADER_PSO_PIXEL_SHADER_DATA {
